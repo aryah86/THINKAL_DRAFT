@@ -1132,7 +1132,11 @@ go('home');
 
     globeMat=new THREE.MeshStandardMaterial({map:earthTex(),color:new THREE.Color(0.10,0.10,0.11),roughness:.88,metalness:0,transparent:true,opacity:0,depthWrite:false});
     globe=new THREE.Mesh(new THREE.SphereGeometry(2.05,64,64),globeMat); globe.scale.setScalar(0.01); globe.rotation.z=0.35; world.add(globe);
-    ringMat=new THREE.MeshBasicMaterial({color:0x7a3fb0,transparent:true,opacity:0});
+    // invisible depth-only occluder (child of globe): writes depth but no colour, so the ring's
+    // back half is hidden behind the globe -> true 3D orbit. Vanishes automatically when globe fades.
+    var occMat=new THREE.MeshBasicMaterial({colorWrite:false,depthWrite:true,depthTest:true});
+    var occ=new THREE.Mesh(new THREE.SphereGeometry(2.04,48,48),occMat); occ.renderOrder=-1; globe.add(occ);
+    ringMat=new THREE.MeshBasicMaterial({color:0x7a3fb0,transparent:true,opacity:0,depthWrite:false,depthTest:true});
     ring=new THREE.Mesh(new THREE.TorusGeometry(2.95,0.016,8,100),ringMat); ring.rotation.x=1.12; ring.rotation.z=0.32; world.add(ring);
 
     var P=[[0,-0.42],[0.055,-0.42],[0.062,-0.30],[0.062,-0.06],[0.11,0],[0.20,0.08],[0.34,0.22],[0.47,0.40],[0.58,0.62],[0.66,0.84],[0.705,1.0],[0.715,1.045],[0.69,1.075],[0.655,1.06],[0.645,1.015],[0.62,0.86],[0.55,0.66],[0.44,0.46],[0.32,0.28],[0.20,0.14],[0.115,0.07],[0,0.06]];
