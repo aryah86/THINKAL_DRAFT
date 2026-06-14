@@ -1150,7 +1150,7 @@ go('home');
     discMat=new THREE.MeshBasicMaterial({map:grimeTex(),transparent:true,opacity:0});
     disc=new THREE.Mesh(new THREE.CircleGeometry(RDISC+0.12,72),discMat); disc.position.z=-0.02; world.add(disc);
 
-    globeMat=new THREE.MeshStandardMaterial({map:earthTex(),color:new THREE.Color(0.78,0.88,1.0),roughness:.72,metalness:0,transparent:true,opacity:0,depthWrite:false});
+    globeMat=new THREE.MeshStandardMaterial({map:earthTex(),color:new THREE.Color(0.18,0.18,0.20),roughness:.82,metalness:0,transparent:true,opacity:0,depthWrite:false});
     globe=new THREE.Mesh(new THREE.SphereGeometry(2.05,64,64),globeMat); globe.scale.setScalar(0.01); globe.rotation.z=0.35; world.add(globe);
     // invisible depth-only occluder (child of globe): writes depth but no colour, so the ring's
     // back half is hidden behind the globe -> true 3D orbit. Vanishes automatically when globe fades.
@@ -1210,7 +1210,7 @@ go('home');
 
     var afterGlobe=el-(gStart+XFADE);
     var greenT=heroDone?1:ease(seg(afterGlobe,250,250+GREEN));
-    globeMat.color.setRGB(Lr(0.78,0.75,greenT), Lr(0.88,0.90,greenT), Lr(1.0,1.0,greenT));
+    globeMat.color.setRGB(Lr(0.18,0.18,greenT), Lr(0.18,0.55,greenT), Lr(0.20,0.22,greenT));
     var cupIn=heroDone?1:ease(seg(afterGlobe,0,1000));
     if(afterGlobe>GREEN+700) heroDone=true;
     if(heroDone && !doneT) doneT=Date.now();
